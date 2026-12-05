@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Verse — Muse Shelf</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#0d100e; color:#f4f1ea; font-family:Georgia,"Times New Roman",serif; }
+  body { max-width:600px; margin:0 auto; padding:28px 22px; text-align:center; }
+  .kicker { font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:16px; letter-spacing:3px;
+            text-transform:uppercase; color:#c9a227; margin-bottom:22px; }
+  .verse { font-size:30px; line-height:1.45; }
+  .ref { font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:19px; color:#b9bdb9; margin-top:20px; }
+  a.back { display:inline-block; margin-top:34px; font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+           font-size:18px; color:#0d100e; background:#c9a227; text-decoration:none;
+           padding:12px 26px; border-radius:12px; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="kicker">Daily Verse</div>
+<div class="verse" id="verse"></div>
+<div class="ref" id="ref"></div>
+<a class="back" href="../">&#8249; Back to the Shelf</a>
+<script>
+  var verses = [
+    ["Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.", "Joshua 1:9"],
+    ["I can do all this through him who gives me strength.", "Philippians 4:13"],
+    ["The Lord is my shepherd, I lack nothing.", "Psalm 23:1"],
+    ["Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.", "Proverbs 3:5-6"],
+    ["For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.", "Jeremiah 29:11"],
+    ["Come to me, all you who are weary and burdened, and I will give you rest.", "Matthew 11:28"],
+    ["Let all that you do be done in love.", "1 Corinthians 16:14"],
+    ["The Lord is my light and my salvation — whom shall I fear?", "Psalm 27:1"],
+    ["Be still, and know that I am God.", "Psalm 46:10"],
+    ["Whatever you do, work at it with all your heart, as working for the Lord, not for human masters.", "Colossians 3:23"],
+    ["Rejoice always, pray continually, give thanks in all circumstances.", "1 Thessalonians 5:16-18"],
+    ["Your word is a lamp for my feet, a light on my path.", "Psalm 119:105"],
+    ["But those who hope in the Lord will renew their strength. They will soar on wings like eagles.", "Isaiah 40:31"],
+    ["And we know that in all things God works for the good of those who love him.", "Romans 8:28"]
+  ];
+  var now = new Date();
+  var start = new Date(now.getFullYear(), 0, 0);
+  var day = Math.floor((now - start) / 86400000);
+  var v = verses[day % verses.length];
+  document.getElementById("verse").textContent = "\u201C" + v[0] + "\u201D";
+  document.getElementById("ref").textContent = v[1];
+</script>
+</body>
+</html>
